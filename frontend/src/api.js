@@ -1,0 +1,11 @@
+import axios from 'axios';
+const API = axios.create({ baseURL: 'http://localhost:5000' });
+export const getMembers = () => API.get('/members');
+export const addMember = (data) => API.post('/members', data);
+export const deleteMember = (id) => API.delete(`/members/${id}`);
+export const getAnnouncements = () => API.get('/announcements');
+export const postAnnouncement = (data) => API.post('/announcements', data);
+export const deleteAnnouncement = (id) => API.delete(`/announcements/${id}`);
+export const getNotes = () => API.get('/notes');
+export const uploadNote = (formData) => API.post('/notes', formData, { headers: { 'Content-Type': 'multipart/form-data' }});
+export const deleteNote = (id) => API.delete(`/notes/${id}`);
